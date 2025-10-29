@@ -1,38 +1,340 @@
-.App {
-  text-align: center;
+:root {
+    --bg1: #6C63FF; /* purple */
+    --bg2: #2A5298; /* blue */
+    --card: #ffffff;
+    --muted: #6b7280;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+    box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    color: #0f172a;
+    min-height: 100vh;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* ---------------- Header ---------------- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    color: white;
+    backdrop-filter: blur(4px);
+    position: relative;
+    z-index: 100;
 }
 
-.App-link {
-  color: #61dafb;
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.logo-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff 0%, #f3f4ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg2);
+    font-weight: 700;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.slogan {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.nav-links {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Hamburger for mobile */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width: 800px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        flex-direction: column;
+        width: 200px;
+        padding: 16px;
+        background: rgba(0, 0, 0, 0.85);
+        border-radius: 8px;
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 8px 0;
+        color: white;
+    }
+}
+
+/* ---------------- Main ---------------- */
+main {
+    padding: 16px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+    display: grid;
+    place-items: center;
+    padding: 32px 12px;
+    color: white;
+}
+
+.hero-inner {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+.lead {
+    opacity: 0.95;
+}
+
+.hero-cta {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 700;
+    flex: 1 1 auto;
+    text-align: center;
+}
+
+.btn.primary {
+    background: linear-gradient(90deg, var(--bg1), var(--bg2));
+    color: white;
+}
+
+.btn.outline {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+/* ---------------- Plans ---------------- */
+.plans {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.plans h2 {
+    color: white;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.plan-card {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.plan-top h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.plan-price {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.note {
+    margin-top: 14px;
+    color: rgba(15, 23, 42, 0.85);
+}
+
+/* ---------------- Login ---------------- */
+.login {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 16px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-form input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    width: 100%;
+    font-size: 14px;
+}
+
+.contact-block {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* ---------------- Footer ---------------- */
+.site-footer {
+    text-align: center;
+    padding: 18px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.site-footer a {
+    color: white;
+}
+
+/* ---------------- Media Queries ---------------- */
+@media (min-width: 600px) {
+    main {
+        padding: 24px;
+    }
+}
+
+@media (min-width: 800px) {
+    .login {
+        grid-template-columns: 1fr 320px;
+    }
+}
+
+@media (max-width: 600px) {
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-inner {
+        padding: 16px;
+    }
+
+    .plan-price {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-cta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .plans-grid {
+        gap: 12px;
+    }
+
+    .plan-card {
+        padding: 10px;
+    }
+}
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--card);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 90%;
+    max-width: 360px;
+}
+
+.modal input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.2);
+    width: 100%;
+}
+
+.modal .btn {
+    width: 100%;
 }
